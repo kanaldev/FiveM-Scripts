@@ -2,15 +2,15 @@ name: Deploy FiveM-Scripts
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
 
 jobs:
   deploy:
     runs-on: self-hosted
     steps:
       - name: Pull latest changes
-        working-directory: C:\apps\FiveM-Scripts
+        working-directory: C:\Avelion Roleplay\server-data\resources
         shell: powershell
         run: |
-          git fetch origin main
-          git reset --hard origin/main
+          git fetch origin
+          git reset --hard origin/HEAD
